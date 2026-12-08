@@ -35,7 +35,7 @@ Estudante de Arquitetura e Urbanismo - @UFMT`,
       period: 'Fev/2023 – Atual',
       achievements: [
         'Mapeamento de 252,58 km² da área urbana de Cuiabá na pesquisa "Espaços Vazios", estruturando fluxo completo de geoprocessamento (aquisição, processamento, classificação e geração cartográfica) em QGIS.',
-        'Desenvolvimento de modelo de detecção com YOLOv8 atingindo 89,60% de overall accuracy para identificação de padrões urbanos em imagens.',
+        'Segmentação semântica de imagens aéreas de Cuiabá (2024) com modelo OEM zero-shot (U-Net + EfficientNet-B4, OpenEarthMap), validada com amostra estratificada de 500 pontos e rotulagem cega — edificações com precisão de 88,5% e recall de 92,1% (F1 90,3%); vias com precisão de 98,6% e recall de 68,6%.',
         'Consolidação e padronização de bases vetoriais municipais, estaduais e federais (IBAMA, INCRA, EMBRAPA, TerraBrasilis, MapBiomas), assegurando consistência topológica e integridade espacial.',
         'Automação de coleta de dados via web scraping, reduzindo processo manual de 14 horas para 12 minutos.',
         'Estruturação de rotina com GeoPandas e SQL para cruzamento de ~300.000 IDs de feições, substituindo processo manual de semanas por fluxo automatizado (10h modelagem + 16h processamento).',
