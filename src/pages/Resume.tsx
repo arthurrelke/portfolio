@@ -163,18 +163,6 @@ export default function Resume() {
             <aside className="order-1 md:order-2">
               <div className="md:sticky md:top-24 space-y-8">
 
-                {/* Download PDF */}
-                <a
-                  href="/cv.pdf"
-                  download
-                  className="flex items-center justify-center gap-2 w-full px-6 py-3 rounded-sm bg-foreground text-background text-sm font-light tracking-wide hover:bg-foreground/90 transition-colors"
-                >
-                  <Download className="size-4" />
-                  Baixar Currículo (PDF)
-                </a>
-
-                <Separator />
-
                 {/* Contato */}
                 <div className="space-y-4">
                   <h3 className="text-sm font-medium tracking-wide uppercase text-muted-foreground">
