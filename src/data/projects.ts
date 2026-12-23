@@ -34,7 +34,7 @@ export const projects: Project[] = [
     year: '2025',
     slug: 'gis-development',
     coverImage: '/gisdev/dev3.png',
-    description: 'O objetivo geral consiste em usar algoritmos computacionais para construir um framework de um Índice de Acessibilidade (ÍndAc) que mensure a equidade socioespacial de um determinado território. Todas as análises foram realizadas em Python 3.13.7 (ambiente conda), utilizando bibliotecas: GeoPandas, Rasterio, NetworkX, Statsmodels e Scikit-learn, Matplotlib e Seaborn. O framework ainda está em fase de validação mas já embasou um artigo científico, que está sendo revisado, sobre o projeto do BRT em Cuiabá-MT, Brasil.\n\nAqui você pode consultar a metodologia desenvolvida para produção de artigo enviado para o 8° Congresso Internacional de Arquitetura da Paisagem: [Repositório GitHub](https://github.com/arthurrelke/IndAc-CIAP-.git)',
+    description: 'O objetivo geral consiste em usar algoritmos computacionais para construir um framework de um Índice de Acessibilidade (ÍndAc) que mensure a equidade socioespacial de um determinado território. Todas as análises foram realizadas em Python 3.13.7 (ambiente conda), utilizando bibliotecas: GeoPandas, Rasterio, NetworkX, Statsmodels e Scikit-learn, Matplotlib e Seaborn. O framework ainda está em fase de validação mas já embasou um artigo científico, que está sendo revisado, sobre o projeto do BRT em Cuiabá-MT, Brasil.\n\nAqui você pode consultar a metodologia desenvolvida para produção de artigo enviado para o 8° Congresso Internacional de Arquitetura da Paisagem: [Repositório GitHub](https://github.com/arthurrelke/IndAc-CIAP-)',
     client: '8° Congresso Internacional de Arquitetura da Paisagem',
     tools: 'QGIS, Python, GIS Libraries',
     location: 'Cuiabá, Mato Grosso',
@@ -134,10 +134,10 @@ export const projects: Project[] = [
     year: '2024',
     slug: 'analise-gis',
     coverImage: '/gisana/1.jpg',
-    description: 'Análise territorial e mapeamento utilizando dados socioespaciais com a ferramentas GIS/Python. Projeto desenvolvido no curso de Arquitetura e Urbanismo da UFMT na disciplina do Professora Doriane Azevedo.',
+    description: 'Análise territorial de Recife (PE) com ferramentas GIS/Python: meio ambiente, densidade, renda e PIB. Projeto desenvolvido no curso de Arquitetura e Urbanismo da UFMT, na disciplina de Urbanismo II.',
     client: 'Projeto Acadêmico',
     tools: 'QGIS, Python, GIS',
-    location: 'Mato Grosso',
+    location: 'Recife, Pernambuco',
     images: [
       {
         id: '4-1',
