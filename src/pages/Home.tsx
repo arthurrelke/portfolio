@@ -77,7 +77,7 @@ export default function Home({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
       <section className="relative h-screen w-full overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0">
-          <video autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" onError={e => {
+          <video autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} className="w-full h-full object-cover" onError={e => {
             const target = e.currentTarget;
             target.style.opacity = '0';
             console.error('Erro ao carregar o vídeo');
@@ -206,7 +206,7 @@ export default function Home({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
                 <div key={metric.label} className="space-y-1">
                   <dt className="sr-only">{metric.label}</dt>
                   <dd className="font-mono text-2xl md:text-4xl font-light">{metric.value}</dd>
-                  <dd className="text-xs md:text-sm font-light text-white/75 leading-snug">{metric.label}</dd>
+                  <dd className="text-xs md:text-sm font-light text-white/85 leading-snug">{metric.label}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -267,7 +267,7 @@ export default function Home({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
                 </p>
               </div>
             </ScrollReveal>
-            <video autoPlay muted loop playsInline preload="metadata" className="w-full rounded-lg" poster="/plataforma/capasite.png">
+            <video autoPlay muted loop playsInline preload="metadata" className="w-full rounded-lg" poster="/plataforma/capasite.png" aria-label="Vídeo da Plataforma ÉPURA Observatório">
               <source src="/plataforma/site.mp4" type="video/mp4" />
             </video>
             <div className="flex flex-wrap gap-6 text-sm font-light">
@@ -389,7 +389,7 @@ export default function Home({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
                 <div className="h-full min-h-[600px] md:min-h-[800px]">
                   <img 
                     src={profileInfo.portraitImage} 
-                    alt={profileInfo.name}
+                    alt={`Retrato de ${profileInfo.fullName}`}
                     loading="lazy" decoding="async"
                     className="w-full h-full rounded-lg object-cover object-center"
                   />
