@@ -24,7 +24,44 @@ const FILTERS = [
   { key: '3d', label: '3D', categories: ['3d'] },
 ] as const;
 
-export default function Home() {
+const T = {
+  pt: {
+    tagline: null as string[] | null, resume: 'Currículo', langLink: { to: '/en', label: 'EN' },
+    metrics: [
+      { value: 'F1 90,3%', label: 'segmentação de edificações (imagem aérea, Cuiabá)' },
+      { value: '16.684', label: 'domicílios analisados — ÍndAc, 19 setores censitários' },
+      { value: 'desde 2023', label: 'pesquisa GIS no ÉPURA/UFMT' },
+    ],
+    segTitle: '{t.segTitle}',
+    segBody: '{t.segBody}',
+    epuraTitle: '{t.epuraTitle}',
+    epuraBody: '{t.epuraBody}',
+    projectsTitle: '{t.projectsTitle}',
+    projectsSub: '{t.projectsSub}',
+    filterLabel: 'Filtrar projetos por área', empty: '{t.empty}',
+    contactTitle: '{t.contactTitle}',
+  },
+  en: {
+    tagline: ['Architecture + spatial data: I model the city that exists.', 'GIS and geospatial ML at ÉPURA/UFMT · Architecture and Urban Planning (expected graduation: Jun 2027)'],
+    resume: 'Resume', langLink: { to: '/', label: 'PT' },
+    metrics: [
+      { value: 'F1 90.3%', label: 'building segmentation (aerial imagery, Cuiabá)' },
+      { value: '16,684', label: 'households analysed — ÍndAc, 19 census tracts' },
+      { value: 'since 2023', label: 'GIS research at ÉPURA/UFMT' },
+    ],
+    segTitle: 'What does the model see?',
+    segBody: 'Semantic segmentation of Cuiabá aerial imagery (2024) with an OEM zero-shot model (U-Net + EfficientNet-B4, OpenEarthMap), validated with a 500-point stratified sample and blind labelling.',
+    epuraTitle: 'How much of the city is vacant lots?',
+    epuraBody: 'At the ÉPURA Observatory Platform, we mapped 252.58 km² of Cuiabá urban area in the Vacant Spaces research — a full geoprocessing workflow in QGIS, PostGIS and Python, published as an interactive map.',
+    projectsTitle: 'Spatial Data Science, Computer Vision and Urbanism.',
+    projectsSub: 'A selection of work:',
+    filterLabel: 'Filter projects by area', empty: 'No published project in this area yet.',
+    contactTitle: 'Send a Message',
+  },
+} as const;
+
+export default function Home({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
+  const t = T[lang];
   useScrollNarrative();
   const featuredProjects = getFeaturedProjects();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('todos');
@@ -87,7 +124,7 @@ export default function Home() {
               duration: 1,
               delay: 0.4
             }}>
-              {profileInfo.tagline.split(/\n+/).filter(line => line.trim()).map((line, index) => (
+              {(t.tagline ?? profileInfo.tagline.split(/\n+/).filter(line => line.trim())).map((line, index) => (
                 <p key={index}>{line}</p>
               ))}
             </motion.div>
@@ -153,10 +190,11 @@ export default function Home() {
                 to="/curriculo"
                 className="inline-block px-8 py-3 border border-white/40 text-white/90 text-sm font-light tracking-widest uppercase hover:bg-white/10 hover:border-white/60 transition-all duration-300"
               >
-                Currículo
+                {t.resume}
               </Link>
             </motion.div>
 
+            <div className="pt-2"><Link to={t.langLink.to} className="text-white/70 hover:text-white text-sm font-mono tracking-widest" aria-label="Switch language">{t.langLink.label}</Link></div>
             {/* Métricas de prova */}
             <motion.dl
               className="grid grid-cols-3 gap-6 md:gap-12 pt-8 text-white"
@@ -164,11 +202,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1 }}
             >
-              {[
-                { value: 'F1 90,3%', label: 'segmentação de edificações (imagem aérea, Cuiabá)' },
-                { value: '16.684', label: 'domicílios analisados — ÍndAc, 19 setores censitários' },
-                { value: 'desde 2023', label: 'pesquisa GIS no ÉPURA/UFMT' },
-              ].map((metric) => (
+              {t.metrics.map((metric) => (
                 <div key={metric.label} className="space-y-1">
                   <dt className="sr-only">{metric.label}</dt>
                   <dd className="font-mono text-2xl md:text-4xl font-light">{metric.value}</dd>
@@ -198,11 +232,9 @@ export default function Home() {
           <div className="max-w-6xl mx-auto space-y-10">
             <ScrollReveal>
               <div className="space-y-4">
-                <h2 className="text-4xl md:text-5xl font-light tracking-wide">O modelo enxerga o quê?</h2>
+                <h2 className="text-4xl md:text-5xl font-light tracking-wide">{t.segTitle}</h2>
                 <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-3xl">
-                  Segmentação semântica de imagens aéreas de Cuiabá (2024) com modelo OEM zero-shot
-                  (U-Net + EfficientNet-B4, OpenEarthMap), validada com amostra estratificada de
-                  500 pontos e rotulagem cega.
+                  {t.segBody}
                 </p>
               </div>
             </ScrollReveal>
@@ -229,11 +261,9 @@ export default function Home() {
           <div className="max-w-6xl mx-auto space-y-10">
             <ScrollReveal>
               <div className="space-y-4">
-                <h2 className="text-4xl md:text-5xl font-light tracking-wide">Quanto da cidade é lote vago?</h2>
+                <h2 className="text-4xl md:text-5xl font-light tracking-wide">{t.epuraTitle}</h2>
                 <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-3xl">
-                  Na Plataforma ÉPURA Observatório, mapeamos 252,58 km² da área urbana de Cuiabá na
-                  pesquisa Espaços Vazios — fluxo completo de geoprocessamento em QGIS, PostGIS e
-                  Python, publicado como mapa interativo.
+                  {t.epuraBody}
                 </p>
               </div>
             </ScrollReveal>
@@ -258,16 +288,16 @@ export default function Home() {
           <ScrollReveal>
             <div className="text-center mb-16 space-y-4 px-6">
               <h2 className="text-4xl md:text-5xl font-light tracking-wide">
-                Ciência de Dados Espaciais, Visão Computacional e Urbanismo.
+                {t.projectsTitle}
               </h2>
               <p className="text-lg text-muted-foreground font-light tracking-wide">
-                Abaixo, uma seleção de trabalhos:
+                {t.projectsSub}
               </p>
             </div>
           </ScrollReveal>
 
           {/* Índice filtrável de projetos */}
-          <div className="flex flex-wrap justify-center gap-2 px-6 mb-10" role="group" aria-label="Filtrar projetos por área">
+          <div className="flex flex-wrap justify-center gap-2 px-6 mb-10" role="group" aria-label={t.filterLabel}>
             {FILTERS.map((f) => (
               <button
                 key={f.key}
@@ -286,7 +316,7 @@ export default function Home() {
             </div>
           ) : (
             <p className="text-center text-muted-foreground font-light px-6 pb-8">
-              Nenhum projeto publicado nesta área ainda.
+              {t.empty}
             </p>
           )}
         </section>
@@ -301,7 +331,7 @@ export default function Home() {
                   {/* Contact Form */}
                   <div className="space-y-4">
                     <h2 className="text-3xl md:text-4xl font-light tracking-wide">
-                      Envie uma Mensagem
+                      {t.contactTitle}
                     </h2>
                     <p className="text-muted-foreground font-light">
                       Preencha o formulário abaixo e entrarei em contato em até 24-48 horas. {profileInfo.availability}
