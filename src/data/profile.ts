@@ -3,9 +3,9 @@ import type { ProfileInfo } from '@/types';
 export const profileInfo: ProfileInfo = {
   name: 'Arthur Relke',
   fullName: 'Arthur Assis Esteves Silva',
-  tagline: `Analista e Desenvolvedor GIS
+  tagline: `Arquitetura + dados espaciais: modelo a cidade que existe.
 
-Estudante de Arquitetura e Urbanismo - @UFMT`,
+GIS e geospatial ML no ÉPURA/UFMT · Arquitetura e Urbanismo (conclusão prevista: jun/2027)`,
   heroIntroduction: 'Avançando a ciência de dados espaciais, visão computacional e gestão urbana',
   summary: 'Analista GIS desde fev/2023, com experiência em classificação de uso e cobertura do solo, processamento de imagens Sentinel-2 e integração de bases geoespaciais públicas. Atuação em automação de fluxos com Python e SQL, controle topológico e padronização de dados espaciais para análises territoriais e ambientais.',
   biography: `Brasileiro, 24 anos, apaixonado por tecnologia e urbanismo. Atualmente cursando Arquitetura e Urbanismo na UFMT, combino análise espacial com planejamento urbano para criar soluções inovadoras. Meu trabalho envolve GIS, ciência de dados espaciais e visão computacional aplicada ao desenvolvimento urbano sustentável.`,
