@@ -242,7 +242,7 @@ export default function Home() {
             </video>
             <div className="flex flex-wrap gap-6 text-sm font-light">
               <a className="underline underline-offset-4 hover:text-muted-foreground" href="https://github.com/arthurrelke/Plataforma-Digital-EPURA" target="_blank" rel="noopener noreferrer">Repositório da Plataforma</a>
-              <a className="underline underline-offset-4 hover:text-muted-foreground" href="https://github.com/arthurrelke/IndAc-CIAP-" target="_blank" rel="noopener noreferrer">ÍndAc — metodologia (8º CIAP)</a>
+              <Link className="underline underline-offset-4 hover:text-muted-foreground" to="/indac">ÍndAc — artigo (8º CIAP)</Link>
               <a className="underline underline-offset-4 hover:text-muted-foreground" href="https://busca-cv-lattes.cnpq.br/curriculo/1186382481825546" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
             </div>
             <p className="text-sm text-muted-foreground font-light">
