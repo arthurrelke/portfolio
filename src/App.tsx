@@ -36,6 +36,14 @@ function AnimatedRoutes() {
           }
         />
         <Route
+          path="/en"
+          element={
+            <PageTransition>
+              <Home lang="en" />
+            </PageTransition>
+          }
+        />
+        <Route
           path="/project/:slug"
           element={
             <PageTransition>
