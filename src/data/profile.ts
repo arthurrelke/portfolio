@@ -18,7 +18,6 @@ Estudante de Arquitetura e Urbanismo - @UFMT`,
   education: 'Universidade Federal de Mato Grosso (UFMT) - Bacharelado em Arquitetura e Urbanismo (em andamento)',
   location: 'Cuiabá, Mato Grosso, Brasil',
   email: 'arthur.relke@gmail.com',
-  phone: '(65) 99347-2919',
   availability: 'Disponível para projetos de GIS e análise espacial',
   socialLinks: {
     instagram: 'https://www.instagram.com/arthurrelke/',

@@ -82,7 +82,6 @@ export interface ProfileInfo {
   education: string;
   location: string;
   email: string;
-  phone: string;
   availability: string;
   socialLinks: {
     instagram?: string;

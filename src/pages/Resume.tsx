@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Linkedin, Github, Download, Briefcase, GraduationCap, BookOpen, Cpu } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Github, Download, Briefcase, GraduationCap, BookOpen, Cpu } from 'lucide-react';
 import { profileInfo } from '@/data/profile';
 import { SEOHead } from '@/components/SEOHead';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -175,13 +175,6 @@ export default function Resume() {
                     >
                       <Mail className="size-4 text-muted-foreground shrink-0" />
                       {profileInfo.email}
-                    </a>
-                    <a
-                      href={`tel:${profileInfo.phone}`}
-                      className="flex items-center gap-3 text-sm font-light hover:text-foreground/80 transition-colors"
-                    >
-                      <Phone className="size-4 text-muted-foreground shrink-0" />
-                      {profileInfo.phone}
                     </a>
                     <div className="flex items-center gap-3 text-sm font-light text-muted-foreground">
                       <MapPin className="size-4 shrink-0" />
