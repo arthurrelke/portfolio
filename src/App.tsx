@@ -17,6 +17,7 @@ import { Analytics } from "@vercel/analytics/react";
 const Home = lazy(() => import("./pages/Home"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const Resume = lazy(() => import("./pages/Resume"));
+const IndAc = lazy(() => import("./pages/IndAc"));
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,14 @@ function AnimatedRoutes() {
           element={
             <PageTransition>
               <ProjectDetail />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/indac"
+          element={
+            <PageTransition>
+              <IndAc />
             </PageTransition>
           }
         />
