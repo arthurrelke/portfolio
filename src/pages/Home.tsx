@@ -10,6 +10,7 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SEOHead } from '@/components/SEOHead';
 import { ContactForm } from '@/components/ContactForm';
 import { Separator } from '@/components/ui/separator';
+import { useScrollNarrative } from '@/hooks/useScrollNarrative';
 
 /**
  * Homepage with immersive hero section and featured projects grid
@@ -24,6 +25,7 @@ const FILTERS = [
 ] as const;
 
 export default function Home() {
+  useScrollNarrative();
   const featuredProjects = getFeaturedProjects();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('todos');
   const active = FILTERS.find((f) => f.key === filter) ?? FILTERS[0];
@@ -192,7 +194,7 @@ export default function Home() {
       </section>
 
         {/* Prova 1: Segmentação */}
-        <section className="py-24 md:py-32 px-6 lg:px-8 border-t border-border">
+        <section data-narrative className="py-24 md:py-32 px-6 lg:px-8 border-t border-border">
           <div className="max-w-6xl mx-auto space-y-10">
             <ScrollReveal>
               <div className="space-y-4">
@@ -223,7 +225,7 @@ export default function Home() {
         </section>
 
         {/* Prova 2: Plataforma ÉPURA */}
-        <section className="py-24 md:py-32 px-6 lg:px-8 border-t border-border">
+        <section data-narrative className="py-24 md:py-32 px-6 lg:px-8 border-t border-border">
           <div className="max-w-6xl mx-auto space-y-10">
             <ScrollReveal>
               <div className="space-y-4">
