@@ -208,6 +208,34 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Prova 2: Plataforma ÉPURA */}
+        <section className="py-24 md:py-32 px-6 lg:px-8 border-t border-border">
+          <div className="max-w-6xl mx-auto space-y-10">
+            <ScrollReveal>
+              <div className="space-y-4">
+                <h2 className="text-4xl md:text-5xl font-light tracking-wide">Quanto da cidade é lote vago?</h2>
+                <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-3xl">
+                  Na Plataforma ÉPURA Observatório, mapeamos 252,58 km² da área urbana de Cuiabá na
+                  pesquisa Espaços Vazios — fluxo completo de geoprocessamento em QGIS, PostGIS e
+                  Python, publicado como mapa interativo.
+                </p>
+              </div>
+            </ScrollReveal>
+            <video autoPlay muted loop playsInline preload="metadata" className="w-full rounded-lg" poster="/plataforma/capasite.png">
+              <source src="/plataforma/site.mp4" type="video/mp4" />
+            </video>
+            <div className="flex flex-wrap gap-6 text-sm font-light">
+              <a className="underline underline-offset-4 hover:text-muted-foreground" href="https://github.com/arthurrelke/Plataforma-Digital-EPURA" target="_blank" rel="noopener noreferrer">Repositório da Plataforma</a>
+              <a className="underline underline-offset-4 hover:text-muted-foreground" href="https://github.com/arthurrelke/IndAc-CIAP-" target="_blank" rel="noopener noreferrer">ÍndAc — metodologia (8º CIAP)</a>
+              <a className="underline underline-offset-4 hover:text-muted-foreground" href="https://busca-cv-lattes.cnpq.br/curriculo/1186382481825546" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
+            </div>
+            <p className="text-sm text-muted-foreground font-light">
+              Também em construção: produto de viabilidade urbana para Cuiabá e Várzea Grande
+              (estudo de massa e potencial construtivo a partir de dados do lote).
+            </p>
+          </div>
+        </section>
+
         {/* Featured Projects Section */}
         <section className="py-24 md:py-32 border-t border-border">
           {/* Section Header */}
