@@ -360,6 +360,7 @@ export default function Home() {
                   <img 
                     src={profileInfo.portraitImage} 
                     alt={profileInfo.name}
+                    loading="lazy" decoding="async"
                     className="w-full h-full rounded-lg object-cover object-center"
                   />
                 </div>
