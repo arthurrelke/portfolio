@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Instagram, Linkedin, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -14,8 +15,21 @@ import { Separator } from '@/components/ui/separator';
  * Homepage with immersive hero section and featured projects grid
  * Showcases professional's best work with minimal, elegant design
  */
+const FILTERS = [
+  { key: 'todos', label: 'Todos', categories: null },
+  { key: 'gis', label: 'GIS', categories: ['GIS', 'gis-analysis', 'Web Development'] },
+  { key: 'urbanismo', label: 'Urbanismo', categories: ['urban-planning'] },
+  { key: 'arquitetura', label: 'Arquitetura', categories: ['architecture'] },
+  { key: '3d', label: '3D', categories: ['3d'] },
+] as const;
+
 export default function Home() {
   const featuredProjects = getFeaturedProjects();
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('todos');
+  const active = FILTERS.find((f) => f.key === filter) ?? FILTERS[0];
+  const visibleProjects = active.categories
+    ? featuredProjects.filter((p) => (active.categories as readonly string[]).includes(p.category))
+    : featuredProjects;
   return <>
       <SEOHead />
       
@@ -250,14 +264,28 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          {/* Projects Grid - 4 projects in 2x2, project 5 full width below */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 mb-2 md:mb-4">
-            {featuredProjects.slice(0, 4).map((project, index) => <ProjectCard key={project.id} project={project} aspectRatio="landscape" showCategory={true} index={index} />)}
+          {/* Índice filtrável de projetos */}
+          <div className="flex flex-wrap justify-center gap-2 px-6 mb-10" role="group" aria-label="Filtrar projetos por área">
+            {FILTERS.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => setFilter(f.key)}
+                aria-pressed={filter === f.key}
+                className={`px-4 py-2 text-sm font-light tracking-wide border transition-colors ${filter === f.key ? 'bg-foreground text-background border-foreground' : 'border-border text-muted-foreground hover:text-foreground'}`}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
-          {featuredProjects[4] && (
-            <div className="max-h-[60vh] overflow-hidden">
-              <ProjectCard project={featuredProjects[4]} aspectRatio="landscape" showCategory={true} index={4} />
+          {visibleProjects.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+              {visibleProjects.map((project, index) => <ProjectCard key={project.id} project={project} aspectRatio="landscape" showCategory={true} index={index} />)}
             </div>
+          ) : (
+            <p className="text-center text-muted-foreground font-light px-6 pb-8">
+              Nenhum projeto publicado nesta área ainda.
+            </p>
           )}
         </section>
 
