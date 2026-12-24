@@ -177,6 +177,37 @@ export default function Home() {
         </div>
       </section>
 
+        {/* Prova 1: Segmentação */}
+        <section className="py-24 md:py-32 px-6 lg:px-8 border-t border-border">
+          <div className="max-w-6xl mx-auto space-y-10">
+            <ScrollReveal>
+              <div className="space-y-4">
+                <h2 className="text-4xl md:text-5xl font-light tracking-wide">O modelo enxerga o quê?</h2>
+                <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-3xl">
+                  Segmentação semântica de imagens aéreas de Cuiabá (2024) com modelo OEM zero-shot
+                  (U-Net + EfficientNet-B4, OpenEarthMap), validada com amostra estratificada de
+                  500 pontos e rotulagem cega.
+                </p>
+              </div>
+            </ScrollReveal>
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {[
+                { value: 'F1 90,3%', label: 'edificações' },
+                { value: 'P 88,5% · R 92,1%', label: 'edificações — precisão e recall' },
+                { value: 'P 98,6% · R 68,6%', label: 'vias — precisão e recall' },
+                { value: '500 pontos', label: 'validação estratificada, rotulagem cega' },
+              ].map((m) => (
+                <div key={m.label} className="space-y-1">
+                  <dt className="sr-only">{m.label}</dt>
+                  <dd className="font-mono text-xl md:text-2xl font-light">{m.value}</dd>
+                  <dd className="text-sm text-muted-foreground font-light">{m.label}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* TODO(Arthur): inserir par antes/depois (imagem aérea x máscara) quando exportar as imagens validadas. */}
+          </div>
+        </section>
+
         {/* Featured Projects Section */}
         <section className="py-24 md:py-32 border-t border-border">
           {/* Section Header */}
