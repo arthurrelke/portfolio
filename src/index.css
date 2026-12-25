@@ -1,31 +1,38 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face { font-family: 'Sofia Semi'; src: url('/fonts/sofia-semi-400_800-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('/fonts/literata-400_600-normal.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
 All colors MUST be HSL.
 */
 
 :root {
   --background: hsl(0 0% 100%);
-  --foreground: hsl(240 10% 3.9%);
+  --foreground: #1b1f1e;
   --card: hsl(0 0% 100%);
   --card-foreground: hsl(240 10% 3.9%);
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(240 10% 3.9%);
-  --primary: hsl(240 5.9% 10%);
+  --primary: #1b1f1e;
   --primary-foreground: hsl(0 0% 98%);
   --secondary: hsl(240 4.8% 95.9%);
   --secondary-foreground: hsl(240 5.9% 10%);
   --muted: hsl(240 4.8% 95.9%);
-  --muted-foreground: hsl(240 3.8% 46.1%);
+  --muted-foreground: #59605e;
   --accent: hsl(240 4.8% 95.9%);
   --accent-foreground: hsl(240 5.9% 10%);
   --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(0 0% 98%);
   --border: hsl(240 5.9% 90%);
   --input: hsl(240 5.9% 90%);
-  --ring: hsl(240 5.9% 10%);
-  --radius: 0.5rem;
+  --ring: #b23a20;
+  --radius: 0;
+  --terra: #b23a20;
+  --mata: #1f5348;
+  --f-tecnica: 'Sofia Semi', 'Arial Narrow', sans-serif;
+  --f-texto: 'Literata', Georgia, serif;
   --sidebar-background: hsl(0 0% 98%);
   --sidebar-foreground: hsl(240 5.3% 26.1%);
   --sidebar-primary: hsl(240 5.9% 10%);
@@ -182,6 +189,16 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--f-texto);
+  }
+
+  h1, h2, h3, h4, button, label, input, textarea {
+    font-family: var(--f-tecnica);
+  }
+
+  ::selection {
+    background: var(--terra);
+    color: #fff;
   }
 }
 
@@ -194,4 +211,24 @@ All colors MUST be HSL.
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Cabeçalho, rodapé e 404 */
+.topo, .rodape { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; padding: 1.1rem clamp(1.25rem, 3.2vw, 3.5rem); font-family: var(--f-tecnica); font-size: 1.0625rem; }
+.topo-nome { font-weight: 700; }
+.sobre-imagem { position: absolute; inset: 0 0 auto; z-index: 2; color: #fff; }
+.sobre-imagem .topo-nome { visibility: hidden; }
+.sobre-imagem a { background-image: linear-gradient(#fff, #fff); }
+.topo nav { display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
+.topo a { padding-block: 0.3rem; background: linear-gradient(var(--terra), var(--terra)) left bottom / 0 3px no-repeat; transition: background-size 0.4s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.topo a:hover { background-size: 100% 3px; }
+.topo a:focus-visible, .fora a:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
+.rodape { color: var(--muted-foreground); flex-wrap: wrap; }
+.fora { padding: 12vh clamp(1.25rem, 3.2vw, 3.5rem); font-size: 1.1875rem; }
+.fora h1 { font-size: clamp(4rem, 15vw, 14rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.04em; margin-bottom: 2rem; }
+.fora a { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 700px) {
+  .topo { flex-wrap: wrap; }
+  .sobre-imagem .topo-nome { display: none; }
+  .topo nav { width: 100%; justify-content: space-between; }
 }

@@ -43,7 +43,7 @@ export interface Project {
  */
 
 export type TechnicalCategory = 'Sensoriamento Remoto' | 'Geoprocessamento' | 'Programação';
-export type SkillDomain = 'GIS' | 'Programação' | 'Design' | 'Idiomas';
+export type SkillDomain = 'GIS' | 'Programação' | 'Dados' | 'Design' | 'Idiomas';
 
 export interface Experience {
   role: string;

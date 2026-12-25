@@ -16,21 +16,22 @@ interface SEOHeadProps {
 export function SEOHead({ 
   title, 
   description, 
-  // Default OG image for social sharing
-  image = 'https://images.unsplash.com/photo-1662333085102-f6ae3be21c91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3MDA2OTF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NjI3Njk1NjB8&ixlib=rb-4.1.0&q=80&w=1080',
+  image = '/og.jpg',
   type = 'website'
 }: SEOHeadProps) {
   const location = useLocation();
   
   const fullTitle = title 
     ? `${title} | ${profileInfo.name}` 
-    : `${profileInfo.name} - ${profileInfo.tagline}`;
+    : `${profileInfo.name}: arquitetura, urbanismo e dados da cidade`;
   
-  const defaultDescription = profileInfo.heroIntroduction;
+  const defaultDescription =
+    'Estudante de Arquitetura e Urbanismo na UFMT e pesquisador no ÉPURA. Mapas, código e projeto urbano em Cuiabá e no interior de Mato Grosso.';
   const fullDescription = description || defaultDescription;
   
   const baseUrl = window.location.origin;
   const fullUrl = `${baseUrl}${location.pathname}`;
+  const fullImage = new URL(image, baseUrl).href;
 
   useEffect(() => {
     // Update document title
@@ -58,19 +59,19 @@ export function SEOHead({
     updateMetaTag('og:description', fullDescription, true);
     updateMetaTag('og:type', type, true);
     updateMetaTag('og:url', fullUrl, true);
-    updateMetaTag('og:image', image, true);
+    updateMetaTag('og:image', fullImage, true);
     updateMetaTag('og:site_name', profileInfo.name, true);
     
     // Twitter Card tags
     updateMetaTag('twitter:card', 'summary_large_image');
     updateMetaTag('twitter:title', fullTitle);
     updateMetaTag('twitter:description', fullDescription);
-    updateMetaTag('twitter:image', image);
+    updateMetaTag('twitter:image', fullImage);
 
     // Additional SEO tags
     updateMetaTag('author', profileInfo.name);
-    updateMetaTag('keywords', `GIS, urban planning, data science, ${profileInfo.name}, ${profileInfo.tagline}`);
-  }, [fullTitle, fullDescription, fullUrl, image, type]);
+    updateMetaTag('keywords', `${profileInfo.name}, arquitetura, urbanismo, GIS, QGIS, Python, Cuiabá`);
+  }, [fullTitle, fullDescription, fullUrl, fullImage, type]);
 
   return null;
 }

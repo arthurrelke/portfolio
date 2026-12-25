@@ -15,6 +15,7 @@ export default function Resume() {
   const domainLabels: Record<SkillDomain, string> = {
     'GIS': 'GIS',
     'Programação': 'Programação',
+    'Dados': 'Dados',
     'Design': 'Design',
     'Idiomas': 'Idiomas',
   };

@@ -1,46 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
-  <url>
-    <loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  
-  <!-- Projetos -->
-  <url>
-    <loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/plataforma-epura</loc>
-    <lastmod>2025-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/gis-development</loc>
-    <lastmod>2025-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/masterplan</loc>
-    <lastmod>2024-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/gis-analise</loc>
-    <lastmod>2024-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/arquitetura-visualizacao</loc>
-    <lastmod>2024-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/confresa</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/segmentacao</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/gis-development</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/masterplan</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/archviz</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/pavilhao-paiter-surui</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/plataforma-epura</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/project/analise-gis</loc></url>
+  <url><loc>https://portfolio-seven-umber-ldnh0lh5ob.vercel.app/curriculo</loc></url>
 </urlset>

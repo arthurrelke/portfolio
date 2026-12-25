@@ -1,79 +1,45 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { Layout } from "@/components/layout/Layout";
-import { SkipToContent } from "@/components/ui/SkipToContent";
-import { LoadingFallback } from "@/components/ui/LoadingFallback";
-import { PageTransition } from "@/components/ui/PageTransition";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { AnimatePresence } from "framer-motion";
-import { lazy, Suspense } from "react";
-import { Analytics } from "@vercel/analytics/react";
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { Layout } from '@/components/layout/Layout';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { LoadingFallback } from '@/components/ui/LoadingFallback';
+import { SkipToContent } from '@/components/ui/SkipToContent';
+import Home from './pages/Home';
+import Caso from './pages/Caso';
+import NotFound from './pages/NotFound';
 
-// Code-split route components for better performance
-const Home = lazy(() => import("./pages/Home"));
-const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
-const Resume = lazy(() => import("./pages/Resume"));
+const Resume = lazy(() => import('./pages/Resume'));
 
-const queryClient = new QueryClient();
-
-function AnimatedRoutes() {
-  const location = useLocation();
-
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route
-          path="/"
-          element={
-            <PageTransition>
-              <Home />
-            </PageTransition>
-          }
-        />
-        <Route
-          path="/project/:slug"
-          element={
-            <PageTransition>
-              <ProjectDetail />
-            </PageTransition>
-          }
-        />
-        <Route
-          path="/curriculo"
-          element={
-            <PageTransition>
-              <Resume />
-            </PageTransition>
-          }
-        />
-      </Routes>
-    </AnimatePresence>
-  );
+function Topo() {
+  const { pathname, hash } = useLocation();
+  const tipo = useNavigationType();
+  useEffect(() => {
+    if (tipo !== 'POP' && !hash) window.scrollTo(0, 0);
+  }, [pathname, hash, tipo]);
+  return null;
 }
 
 const App = () => (
   <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <SkipToContent />
-            <Layout>
-              <Suspense fallback={<LoadingFallback />}>
-                <AnimatedRoutes />
-              </Suspense>
-            </Layout>
-          </BrowserRouter>
-          <Analytics />
-        </TooltipProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <ThemeProvider forcedTheme="light">
+      <BrowserRouter>
+        <Topo />
+        <SkipToContent />
+        <Layout>
+          <Suspense fallback={<LoadingFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/project/:slug" element={<Caso />} />
+              <Route path="/curriculo" element={<Resume />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </Layout>
+      </BrowserRouter>
+      <Analytics />
+    </ThemeProvider>
   </ErrorBoundary>
 );
 

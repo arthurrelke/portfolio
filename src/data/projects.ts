@@ -29,7 +29,7 @@ export const projects: Project[] = [
   },
   {
     id: '2',
-    title: 'GIS: Desenvolvimento',
+    title: 'Quem consegue ir a pé até o BRT?',
     category: 'GIS',
     year: '2025',
     slug: 'gis-development',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     id: '3',
-    title: 'Masterplan',
+    title: 'Um bairro aberto em 60 hectares',
     category: 'urban-planning',
     year: '2024',
     slug: 'masterplan',
@@ -129,7 +129,7 @@ export const projects: Project[] = [
   },
   {
     id: '4',
-    title: 'GIS: Análise',
+    title: 'Recife metropolitano',
     category: 'gis-analysis',
     year: '2024',
     slug: 'analise-gis',
@@ -185,7 +185,7 @@ export const projects: Project[] = [
   },
   {
     id: '5',
-    title: 'Arquitetura',
+    title: 'Faculdade de Arquitetura e Pavilhão Paiter Suruí',
     category: 'architecture',
     year: '2025',
     slug: 'archviz',

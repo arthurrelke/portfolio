@@ -1,263 +1,86 @@
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Instagram, Linkedin, Github } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { profileInfo } from '@/data/profile';
-import { getFeaturedProjects } from '@/data/projects';
-import { ProjectCard } from '@/components/ProjectCard';
-import { ScrollIndicator } from '@/components/ui/ScrollIndicator';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SEOHead } from '@/components/SEOHead';
-import { ContactForm } from '@/components/ContactForm';
-import { Separator } from '@/components/ui/separator';
+import { CasoLink } from '@/components/CasoLink';
+import { Leitura } from '@/components/home/Leitura';
+import { Indice } from '@/components/home/Indice';
+import { Mancha } from '@/components/home/Mancha';
+import './home.css';
 
-/**
- * Homepage with immersive hero section and featured projects grid
- * Showcases professional's best work with minimal, elegant design
- */
 export default function Home() {
-  const featuredProjects = getFeaturedProjects();
-  return <>
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
+  return (
+    <div className="home">
       <SEOHead />
-      
-      <div className="min-h-screen">
-        {/* Hero Section - Full viewport with featured image */}
-      <section className="relative h-screen w-full overflow-hidden">
-        {/* Background Video */}
-        <div className="absolute inset-0">
-          <video autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" onError={e => {
-            const target = e.currentTarget;
-            target.style.opacity = '0';
-            console.error('Erro ao carregar o vídeo');
-          }}>
-            <source src="/intro.mp4" type="video/mp4" />
-            Seu navegador não suporta vídeos HTML5.
-          </video>
-          {/* Gradient Overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
-        </div>
+      <Leitura />
+      <Indice />
 
-        {/* Hero Content */}
-        <div className="relative h-full flex flex-col items-center justify-center px-6">
-          <motion.div className="text-center space-y-6 max-w-4xl" initial={{
-            opacity: 0,
-            y: 30
-          }} animate={{
-            opacity: 1,
-            y: 0
-          }} transition={{
-            duration: 1,
-            ease: "easeOut"
-          }}>
-            <motion.h1 className="text-6xl md:text-8xl font-extralight tracking-widest text-white lg:text-xl" initial={{
-              opacity: 0,
-              y: 20
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              duration: 1,
-              delay: 0.2
-            }}>
-              {profileInfo.name.toUpperCase()}
-            </motion.h1>
-            
-            <motion.div className="text-xl md:text-2xl font-light tracking-wide text-white/90 space-y-4" initial={{
-              opacity: 0,
-              y: 20
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              duration: 1,
-              delay: 0.4
-            }}>
-              {profileInfo.tagline.split(/\n+/).filter(line => line.trim()).map((line, index) => (
-                <p key={index}>{line}</p>
-              ))}
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div className="flex items-center justify-center gap-6 pt-4" initial={{
-              opacity: 0,
-              y: 20
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              duration: 1,
-              delay: 0.6
-            }}>
-              {profileInfo.socialLinks.instagram && (
-                <a
-                  href={profileInfo.socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-white transition-colors"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="size-6" />
-                </a>
-              )}
-              {profileInfo.socialLinks.linkedin && (
-                <a
-                  href={profileInfo.socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-white transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="size-6" />
-                </a>
-              )}
-              {profileInfo.socialLinks.github && (
-                <a
-                  href={profileInfo.socialLinks.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-white transition-colors"
-                  aria-label="GitHub"
-                >
-                  <Github className="size-6" />
-                </a>
-              )}
-            </motion.div>
-
-            {/* Currículo Button */}
-            <motion.div initial={{
-              opacity: 0,
-              y: 20
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              duration: 1,
-              delay: 0.8
-            }}>
-              <Link
-                to="/curriculo"
-                className="inline-block px-8 py-3 border border-white/40 text-white/90 text-sm font-light tracking-widest uppercase hover:bg-white/10 hover:border-white/60 transition-all duration-300"
-              >
-                Currículo
-              </Link>
-            </motion.div>
-
-          </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div className="absolute bottom-12" initial={{
-            opacity: 0
-          }} animate={{
-            opacity: 1
-          }} transition={{
-            delay: 1.2,
-            duration: 0.8
-          }}>
-            <ScrollIndicator />
-          </motion.div>
+      <section className="destaque" aria-labelledby="t-destaque">
+        <Mancha />
+        <div>
+          <h2 id="t-destaque">Uma cidade em seis datas</h2>
+          <p>
+            No meu trabalho final de graduação, redesenhei Confresa, no nordeste de Mato Grosso, de 1979 a 2024. A cidade
+            cresceu mais de trinta vezes. Das ruas de 1979, 90% continuam lá.
+          </p>
+          <CasoLink slug="confresa" className="link">
+            Ver o trabalho de Confresa
+          </CasoLink>
         </div>
       </section>
 
-        {/* Featured Projects Section */}
-        <section className="py-24 md:py-32 border-t border-border">
-          {/* Section Header */}
-          <ScrollReveal>
-            <div className="text-center mb-16 space-y-4 px-6">
-              <h2 className="text-4xl md:text-5xl font-light tracking-wide">
-                Ciência de Dados Espaciais, Visão Computacional e Urbanismo.
-              </h2>
-              <p className="text-lg text-muted-foreground font-light tracking-wide">
-                Abaixo, uma seleção de trabalhos:
-              </p>
+      <section className="sobre" id="sobre" aria-labelledby="t-sobre">
+        <img src="/home/arthur.avif" width={585} height={1024} loading="lazy" alt="Retrato de Arthur Relke, de barba ruiva e camiseta preta" />
+        <div>
+          <h2 id="t-sobre">Entre o CAD e o código</h2>
+          <p>
+            Estou no último ano de Arquitetura e Urbanismo na UFMT, em Cuiabá. Desenho loteamento, modelo edifício, faço
+            mapa e escrevo as rotinas em Python e LISP que tiram o trabalho repetitivo do caminho.
+          </p>
+          <p>Dediquei meu TFG a quem acredita na construção de uma cidade justa e igualitária.</p>
+          <dl>
+            <div>
+              <dt>Desde fev. 2023</dt>
+              <dd>Bolsista em análise e desenvolvimento GIS no ÉPURA, grupo de pesquisa da UFMT</dd>
             </div>
-          </ScrollReveal>
-
-          {/* Projects Grid - 4 projects in 2x2, project 5 full width below */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 mb-2 md:mb-4">
-            {featuredProjects.slice(0, 4).map((project, index) => <ProjectCard key={project.id} project={project} aspectRatio="landscape" showCategory={true} index={index} />)}
-          </div>
-          {featuredProjects[4] && (
-            <div className="max-h-[60vh] overflow-hidden">
-              <ProjectCard project={featuredProjects[4]} aspectRatio="landscape" showCategory={true} index={4} />
+            <div>
+              <dt>Mai. a set. 2026</dt>
+              <dd>Anotação e controle de qualidade de imagens na MA.IA Solutions</dd>
             </div>
-          )}
-        </section>
-
-        {/* Contact & About Section */}
-        <section className="py-24 md:py-32 px-6 lg:px-8 bg-background border-t border-border">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-stretch">
-              {/* Left: Contact Form, Info & About */}
-              <ScrollReveal>
-                <div className="flex flex-col h-full">
-                  {/* Contact Form */}
-                  <div className="space-y-4">
-                    <h2 className="text-3xl md:text-4xl font-light tracking-wide">
-                      Envie uma Mensagem
-                    </h2>
-                    <p className="text-muted-foreground font-light">
-                      Preencha o formulário abaixo e entrarei em contato em até 24-48 horas. {profileInfo.availability}
-                    </p>
-                    <ContactForm />
-                  </div>
-
-                  <Separator className="my-8" />
-
-                  {/* Contact Information */}
-                  <div className="space-y-4">
-                    <h3 className="text-2xl font-light tracking-wide">
-                      Informações de Contato
-                    </h3>
-
-                    {/* Contact Details */}
-                    <div className="space-y-4 pt-4">
-                      {/* Email */}
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-sm bg-accent">
-                          <Mail className="size-5 text-muted-foreground" />
-                        </div>
-                        <div className="space-y-1">
-                          <p className="text-sm font-light tracking-wide text-muted-foreground">
-                            E-mail
-                          </p>
-                          <a
-                            href={`mailto:${profileInfo.email}`}
-                            className="text-base font-light hover:text-muted-foreground transition-colors"
-                          >
-                            {profileInfo.email}
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* About Section - pushed to bottom */}
-                  <div className="mt-auto pt-8">
-                    <Separator className="mb-8" />
-                    <div className="space-y-4">
-                      <h3 className="text-2xl font-light tracking-wide">
-                        Sobre
-                      </h3>
-                      <p className="text-lg font-light leading-relaxed text-muted-foreground">
-                        {profileInfo.biography}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Right: Portrait Image */}
-              <ScrollReveal delay={0.2}>
-                <div className="h-full min-h-[600px] md:min-h-[800px]">
-                  <img 
-                    src={profileInfo.portraitImage} 
-                    alt={profileInfo.name}
-                    className="w-full h-full rounded-lg object-cover object-center"
-                  />
-                </div>
-              </ScrollReveal>
+            <div>
+              <dt>Jun. 2027</dt>
+              <dd>Conclusão prevista da graduação</dd>
             </div>
-          </div>
-        </section>
-      </div>
-    </>;
+          </dl>
+          <Link to="/curriculo" className="link">
+            Ver currículo completo
+          </Link>
+        </div>
+      </section>
+
+      <section className="contato" id="contato" aria-labelledby="t-contato">
+        <h2 id="t-contato">Tem um mapa, um lote ou uma cidade para entender?</h2>
+        <a className="contato-email" href={`mailto:${profileInfo.email}`}>
+          {profileInfo.email}
+        </a>
+        <ul>
+          <li>
+            <a href={profileInfo.socialLinks.linkedin}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={profileInfo.socialLinks.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={profileInfo.socialLinks.instagram}>Instagram</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  );
 }
