@@ -44,7 +44,7 @@ export default function Resume() {
                 {profileInfo.fullName}
               </h1>
               <p className="text-lg text-muted-foreground font-light tracking-wide">
-                Analista e Desenvolvedor GIS
+                Analista GIS
               </p>
             </div>
           </ScrollReveal>

@@ -3,7 +3,7 @@ import type { ProfileInfo } from '@/types';
 export const profileInfo: ProfileInfo = {
   name: 'Arthur Relke',
   fullName: 'Arthur Assis Esteves Silva',
-  tagline: `Analista e Desenvolvedor GIS
+  tagline: `Analista GIS
 
 Estudante de Arquitetura e Urbanismo - @UFMT`,
   heroIntroduction: 'Avançando a ciência de dados espaciais, visão computacional e gestão urbana',
