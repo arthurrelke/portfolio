@@ -48,7 +48,7 @@ export default function Home() {
             duration: 1,
             ease: "easeOut"
           }}>
-            <motion.h1 className="text-6xl md:text-8xl font-extralight tracking-widest text-white lg:text-xl" initial={{
+            <motion.h1 className="text-5xl md:text-7xl font-extralight tracking-widest text-white" initial={{
               opacity: 0,
               y: 20
             }} animate={{
@@ -140,6 +140,26 @@ export default function Home() {
                 Currículo
               </Link>
             </motion.div>
+
+            {/* Métricas de prova */}
+            <motion.dl
+              className="grid grid-cols-3 gap-6 md:gap-12 pt-8 text-white"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 1 }}
+            >
+              {[
+                { value: 'F1 90,3%', label: 'segmentação de edificações (imagem aérea, Cuiabá)' },
+                { value: '16.684', label: 'domicílios analisados — ÍndAc, 19 setores censitários' },
+                { value: 'desde 2023', label: 'pesquisa GIS no ÉPURA/UFMT' },
+              ].map((metric) => (
+                <div key={metric.label} className="space-y-1">
+                  <dt className="sr-only">{metric.label}</dt>
+                  <dd className="font-mono text-2xl md:text-4xl font-light">{metric.value}</dd>
+                  <dd className="text-xs md:text-sm font-light text-white/75 leading-snug">{metric.label}</dd>
+                </div>
+              ))}
+            </motion.dl>
 
           </motion.div>
 
